@@ -11,8 +11,6 @@ class _Ejercicio3ScreenState extends State<Ejercicio3Screen> {
   final _volumenCtrl = TextEditingController();
   final _tiempoCtrl = TextEditingController();
   final _factorCtrl = TextEditingController();
-  String _resultado = '';
-
   @override
   void dispose() {
     _volumenCtrl.dispose();
@@ -28,16 +26,25 @@ class _Ejercicio3ScreenState extends State<Ejercicio3Screen> {
 
     if (volumen == null || tiempo == null || factor == null) return;
 
-    if (tiempo == 0) {
+    String? mensajeError;
+    if (volumen <= 0) {
+      mensajeError = 'El volumen debe ser mayor a 0.';
+    } else if (tiempo <= 0) {
+      mensajeError = 'El tiempo debe ser mayor a 0.';
+    } else if (factor <= 0) {
+      mensajeError = 'El factor de goteo debe ser mayor a 0.';
+    }
+
+    if (mensajeError != null) {
       showDialog(
         context: context,
         builder: (context) => AlertDialog(
           title: const Text('Error'),
-          content: const Text('el tiempo debe ser mayor a 0.'),
+          content: Text(mensajeError!),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('aceptar'),
+              child: const Text('Aceptar'),
             ),
           ],
         ),
@@ -46,9 +53,19 @@ class _Ejercicio3ScreenState extends State<Ejercicio3Screen> {
     }
 
     double gotas = (volumen * factor) / (tiempo * 60);
-    setState(() {
-      _resultado = 'Gotas/min = ${gotas.toStringAsFixed(2)}';
-    });
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Resultado'),
+        content: Text('Gotas/min = ${gotas.toStringAsFixed(2)}'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Aceptar'),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -97,14 +114,9 @@ class _Ejercicio3ScreenState extends State<Ejercicio3Screen> {
               child: const Text('Calcular'),
             ),
           ),
-          const SizedBox(height: 20),
-          Text(
-            _resultado,
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            textAlign: TextAlign.center,
-          ),
         ],
       ),
     );
   }
 }
+

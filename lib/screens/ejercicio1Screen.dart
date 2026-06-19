@@ -10,8 +10,6 @@ class Ejercicio1Screen extends StatefulWidget {
 class _Ejercicio1ScreenState extends State<Ejercicio1Screen> {
   final _sistolicaCtrl = TextEditingController();
   final _diastolicaCtrl = TextEditingController();
-  String _resultado = '';
-
   @override
   void dispose() {
     _sistolicaCtrl.dispose();
@@ -25,15 +23,25 @@ class _Ejercicio1ScreenState extends State<Ejercicio1Screen> {
 
     if (sistolica == null || diastolica == null) return;
 
-    if (sistolica < diastolica) {
+    String? mensajeError;
+    if (sistolica <= 0) {
+      mensajeError = 'La presión sistólica debe ser mayor a 0.';
+    } else if (diastolica <= 0) {
+      mensajeError = 'La presión diastólica debe ser mayor a 0.';
+    } else if (sistolica < diastolica) {
+      mensajeError = 'La presión sistólica no puede ser menor que la diastólica.';
+    }
+
+    if (mensajeError != null) {
       showDialog(
         context: context,
         builder: (context) => AlertDialog(
           title: const Text('Error'),
-          content: const Text('Error: valores inválidos.'),
+          content: Text(mensajeError!),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
+              
               child: const Text('Aceptar'),
             ),
           ],
@@ -43,9 +51,19 @@ class _Ejercicio1ScreenState extends State<Ejercicio1Screen> {
     }
 
     double pam = diastolica + (sistolica - diastolica) / 3;
-    setState(() {
-      _resultado = 'PAM = ${pam.toStringAsFixed(2)} mmHg';
-    });
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Resultado'),
+        content: Text('PAM = ${pam.toStringAsFixed(2)} mmHg'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Aceptar'),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -85,12 +103,6 @@ class _Ejercicio1ScreenState extends State<Ejercicio1Screen> {
               onPressed: _calcularPAM,
               child: const Text('Calcular PAM'),
             ),
-          ),
-          const SizedBox(height: 20),
-          Text(
-            _resultado,
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            textAlign: TextAlign.center,
           ),
         ],
       ),

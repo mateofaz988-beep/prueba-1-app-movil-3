@@ -44,16 +44,16 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Información'),
+        title: const Text('Informacion'),
         content: const Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Título: Prueba 1'),
+            Text('Título: Ejercicios de programacion'),
             SizedBox(height: 6),
             Text('Programador: Adrian Faz'),
             SizedBox(height: 6),
-            Text('Carrera: Desarrollo de Software'),
+            Text('Carrera: desarrollo de software'),
           ],
         ),
         actions: [

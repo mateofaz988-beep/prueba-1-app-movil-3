@@ -10,7 +10,6 @@ class Ejercicio4Screen extends StatefulWidget {
 }
 
 class _Ejercicio4ScreenState extends State<Ejercicio4Screen> {
-  // aqui guardo los platillos que vienen de la api
   List<dynamic> platillos = [];
   bool cargando = true;
 
@@ -20,7 +19,6 @@ class _Ejercicio4ScreenState extends State<Ejercicio4Screen> {
     cargarDatos();
   }
 
-  // este metodo llama a la api y guarda los datos
   Future<void> cargarDatos() async {
     final response = await http.get(
       Uri.parse('https://jritsqmet.github.io/web-api/menu2.json'),
@@ -33,14 +31,12 @@ class _Ejercicio4ScreenState extends State<Ejercicio4Screen> {
         cargando = false;
       });
     } else {
-      // si falla igual quito el loading
       setState(() {
         cargando = false;
       });
     }
   }
 
-  // este es el modal que se abre cuando tocas un platillo
   void verDetalle(dynamic platillo) {
     showModalBottomSheet(
       context: context,
@@ -49,7 +45,6 @@ class _Ejercicio4ScreenState extends State<Ejercicio4Screen> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       builder: (context) {
-        // uso DraggableScrollableSheet para que se pueda deslizar hacia arriba
         return DraggableScrollableSheet(
           expand: false,
           initialChildSize: 0.6,
@@ -61,7 +56,6 @@ class _Ejercicio4ScreenState extends State<Ejercicio4Screen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // imagen del platillo
                   Center(
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(12),
@@ -75,7 +69,6 @@ class _Ejercicio4ScreenState extends State<Ejercicio4Screen> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  // nombre y datos basicos
                   Text(
                     platillo['nombre'],
                     style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
@@ -85,17 +78,14 @@ class _Ejercicio4ScreenState extends State<Ejercicio4Screen> {
                   Text('Precio: \$${platillo['precio']['real']}'),
                   Text('Valoración: ${platillo['valoracion']}/10'),
                   const SizedBox(height: 12),
-                  // descripcion del plato
                   const Text('Descripción:', style: TextStyle(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 4),
                   Text(platillo['descripcion']),
                   const SizedBox(height: 12),
-                  // ingredientes
                   const Text('Ingredientes:', style: TextStyle(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 4),
                   Text((platillo['ingredientes'] as List).join(', ')),
                   const SizedBox(height: 12),
-                  // origen del platillo
                   const Text('Historia:', style: TextStyle(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 4),
                   Text(platillo['historia']['origen']),
@@ -108,15 +98,12 @@ class _Ejercicio4ScreenState extends State<Ejercicio4Screen> {
     );
   }
 
-  // aqui construyo la lista de platillos
   @override
   Widget build(BuildContext context) {
-    // mientras carga muestro un circulo
     if (cargando) {
       return const Center(child: CircularProgressIndicator());
     }
 
-    // cuando ya cargo muestro la lista
     return ListView.builder(
       itemCount: platillos.length,
       itemBuilder: (context, index) {
@@ -124,7 +111,7 @@ class _Ejercicio4ScreenState extends State<Ejercicio4Screen> {
         return Card(
           margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           child: ListTile(
-            onTap: () => verDetalle(platillo), // al tocar abre el modal
+            onTap: () => verDetalle(platillo),
             leading: Image.network(
               platillo['imagen'],
               width: 55,
